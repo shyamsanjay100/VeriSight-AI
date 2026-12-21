@@ -1,0 +1,58 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets and video files
+dataset/
+cache/
+uploads/
+comparison_frames/
+debug_frames/
+extracted_frames/
+frame_check/
+frame_diagnostics/
+experiments/
+
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.part
+
+# Trained models and weights
+models/*.keras
+models/*.h5
+models/*.npz
+models/*.onnx
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and generated evaluation files
+*.log
+*_predictions.csv
+*_failures.csv
+*_report.txt
+*_training_log.csv
+*_threshold_results.csv
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
