@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Login | VeriSight AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #080d19;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px;
+            background: #111a2b;
+            border: 1px solid #26334b;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.35);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: 800;
+            color: #66a6ff;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 9px;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9aa9bf;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #dce5f5;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #34445f;
+            border-radius: 9px;
+            background: #0b1322;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #5799ff;
+            box-shadow: 0 0 0 3px rgba(87,153,255,.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #397df6;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #2869dc;
+        }
+
+        .error {
+            background: rgba(255, 75, 75, .12);
+            border: 1px solid rgba(255,75,75,.4);
+            color: #ff8585;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #9aa9bf;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #66a6ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #9aa9bf;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 480px) {
+            .auth-container {
+                padding: 27px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="logo">VeriSight AI</div>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Login to continue analysing videos.
+        </p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="error">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter email address"
+                    maxlength="254"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="footer">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

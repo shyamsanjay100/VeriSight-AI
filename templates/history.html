@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Video Analysis History</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #11111f;
+            color: white;
+        }
+
+        h1 {
+            color: #a78bfa;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+            background: #1c1c30;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #393952;
+        }
+
+        th {
+            background: #292944;
+            color: #c4b5fd;
+        }
+
+        a {
+            color: #c4b5fd;
+        }
+
+        .empty {
+            margin-top: 25px;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Video Analysis History</h1>
+
+        <p>View your uploaded videos and their processing status.</p>
+
+        <a href="/">← Back to Home</a>
+
+        {% if videos %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Video Filename</th>
+                        <th>Upload Time</th>
+                        <th>Status</th>
+                        <th>Prediction</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for video in videos %}
+                    <tr>
+                        <td>{{ video["id"] }}</td>
+                        <td>{{ video["filename"] }}</td>
+                        <td>{{ video["upload_time"] }}</td>
+                        <td>{{ video["status"] }}</td>
+                        <td>
+                            {{ video["prediction"] or "Not analyzed yet" }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+            <p class="empty">No uploaded videos found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+```

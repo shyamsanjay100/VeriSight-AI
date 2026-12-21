@@ -1,0 +1,648 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="VeriSight AI - Intelligent Deepfake Video Detection Platform">
+
+    <title>VeriSight AI | Deepfake Detection</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+        defer></script>
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            VeriSight<span> AI</span>
+        </a>
+
+        <nav class="navbar-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#detector">Detection</a>
+
+            <a href="#about">About</a>
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('video_history') }}">History</a>
+            {% endif %}
+
+        </nav>
+
+        <div class="nav-auth">
+
+            {% if current_user.is_authenticated %}
+
+                <span class="nav-username">
+                    Hi, {{ current_user.username }}
+                </span>
+
+                <form action="{{ url_for('logout') }}"
+                      method="POST"
+                      class="nav-logout-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="nav-button">
+                        Logout
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}"
+                   class="nav-button">
+                    Login
+                </a>
+
+                <a href="{{ url_for('register') }}"
+                   class="nav-button">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         WELCOME USER
+    ====================================== -->
+
+    {% if current_user.is_authenticated %}
+
+        <div class="welcome-user">
+            Welcome back, {{ current_user.username }}!
+            Ready to analyze your video?
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="tagline">
+                    ARTIFICIAL INTELLIGENCE &middot; VIDEO SECURITY
+                </p>
+
+                <h1>
+                    Detect the Fake.
+                    <span>Trust the Real.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Protect digital authenticity with AI-powered
+                    deepfake video analysis. Upload a video or
+                    provide a supported video URL to begin.
+                </p>
+
+                <a href="#detector" class="primary-button">
+                    Start Analysis
+                </a>
+
+                <p class="notice">
+                    AI-based experimental deepfake detection platform.
+                </p>
+
+            </div>
+
+
+            <!-- HERO CARD -->
+
+            <div class="hero-card">
+
+                <div class="scan-icon">
+                    VS
+                </div>
+
+                <p class="tagline">
+                    VERISIGHT TECHNOLOGY
+                </p>
+
+                <h3>AI Video Analysis</h3>
+
+                <p>
+                    Analyze video frames using deep learning
+                    techniques for authenticity assessment.
+                </p>
+
+                <div class="status">
+
+                    <span class="status-dot"></span>
+
+                    Detection System Ready
+
+                </div>
+
+                <div class="hero-stat">
+
+                    <span>Technology</span>
+
+                    <strong>EfficientNet-B0</strong>
+
+                </div>
+
+                <div class="hero-stat">
+
+                    <span>Platform</span>
+
+                    <strong>VeriSight AI</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             VIDEO DETECTOR SECTION
+        ====================================== -->
+
+        <section class="detector-section" id="detector">
+
+            <div class="section-heading">
+
+                <p class="tagline">
+                    DEEPFAKE DETECTION SYSTEM
+                </p>
+
+                <h2>Analyze Your Video</h2>
+
+                <p>
+                    Upload a video or enter a supported video URL
+                    to start the analysis process.
+                </p>
+
+            </div>
+
+
+            <!-- UPLOAD CARD -->
+
+            <div class="upload-card">
+
+
+                <!-- INPUT TABS -->
+
+                <div class="input-tabs">
+
+                    <button type="button"
+                            class="tab-button active"
+                            id="uploadTab"
+                            aria-selected="true">
+
+                        Upload Video
+
+                    </button>
+
+
+                    <button type="button"
+                            class="tab-button"
+                            id="urlTab"
+                            aria-selected="false">
+
+                        Video URL
+
+                    </button>
+
+                </div>
+
+
+                <!-- =================================
+                     UPLOAD FORM
+                ================================== -->
+
+                <form id="uploadForm"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden"
+                           name="source_type"
+                           id="sourceType"
+                           value="Upload">
+
+
+                    <!-- VIDEO UPLOAD PANEL -->
+
+                    <div id="uploadPanel">
+
+                        <label for="videoInput"
+                               class="upload-area"
+                               id="uploadArea">
+
+                            <div class="upload-icon">
+                                &#8593;
+                            </div>
+
+                            <h3>Upload Your Video</h3>
+
+                            <p>
+                                Click to browse and select your video
+                            </p>
+
+                            <span class="file-types">
+                                MP4 &middot; AVI &middot; MOV &middot; MKV &middot; WEBM
+                            </span>
+
+                        </label>
+
+
+                        <input type="file"
+                               id="videoInput"
+                               name="video"
+                               accept=".mp4,.avi,.mov,.mkv,.webm"
+                               hidden>
+
+
+                        <!-- VIDEO PREVIEW -->
+
+                        <div class="preview-container"
+                             id="previewContainer"
+                             hidden>
+
+                            <video id="videoPreview"
+                                   controls
+                                   playsinline>
+                            </video>
+
+                            <p id="fileName"></p>
+
+                            <button type="button"
+                                    class="secondary-button"
+                                    id="removeVideo">
+
+                                Remove Video
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         URL INPUT PANEL
+                    ================================== -->
+
+                    <div id="urlPanel" hidden>
+
+                        <label for="videoUrl"
+                               class="url-label">
+
+                            Enter Video URL
+
+                        </label>
+
+                        <input type="url"
+                               id="videoUrl"
+                               name="source_url"
+                               class="url-input"
+                               placeholder="Paste YouTube or Instagram URL here">
+
+                        <p class="url-help">
+
+                            Supported sources: YouTube and Instagram.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- ANALYZE BUTTON -->
+
+                    <button type="submit"
+                            class="primary-button analyze-button"
+                            id="analyzeButton"
+                            disabled>
+
+                        Analyze Video
+
+                    </button>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="message"
+                         id="message"
+                         role="status"
+                         aria-live="polite">
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- =====================================
+                 ANALYSIS RESULT CARD
+            ====================================== -->
+
+            <section class="result-card"
+                     id="result"
+                     aria-live="polite"
+                     hidden>
+
+
+                <!-- RESULT HEADER -->
+
+                <div class="result-header">
+
+                    <h3>Analysis Results</h3>
+
+                    <span class="result-status"
+                          id="resultStatus">
+
+                        Analysis Complete
+
+                    </span>
+
+                </div>
+
+
+                <!-- PREDICTION PANEL -->
+
+                <div class="prediction-panel"
+                     id="predictionPanel">
+
+                    <p class="result-label">
+                        DETECTION RESULT
+                    </p>
+
+                    <div class="prediction-badge"
+                         id="predictionBadge">
+
+                        --
+
+                    </div>
+
+                    <p class="prediction-description"
+                       id="predictionDescription">
+
+                        Video analysis result will appear here.
+
+                    </p>
+
+                </div>
+
+
+                <!-- CONFIDENCE SCORE -->
+
+                <div class="confidence-section">
+
+                    <div class="confidence-heading">
+
+                        <span>Confidence Score</span>
+
+                        <strong id="confidenceValue">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="confidence-track"
+                         id="confidenceTrack">
+
+                        <div class="confidence-bar"
+                             id="confidenceBar">
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="confidence-help">
+                        Model confidence score based on the
+                        analysis output. It does not guarantee
+                        that the prediction is correct.
+                    </p>
+
+                </div>
+
+
+                <!-- MODEL INFORMATION -->
+
+                <div class="model-info-card">
+
+                    <h3>Detection Information</h3>
+
+                    <div class="model-info-item">
+
+                        <span>Detection Model</span>
+
+                        <strong id="modelNameValue">
+                            EfficientNet-B0
+                        </strong>
+
+                    </div>
+
+                    <div class="model-info-item">
+
+                        <span>Analysis Status</span>
+
+                        <strong id="statusValue">
+                            Completed
+                        </strong>
+
+                    </div>
+
+                    <div class="model-info-item">
+
+                        <span>Frames Extracted</span>
+
+                        <strong id="framesValue">
+                            --
+                        </strong>
+
+                    </div>
+
+                    <div class="model-info-item">
+
+                        <span>Frames Scored</span>
+
+                        <strong id="framesScoredValue">
+                            1 middle frame
+                        </strong>
+
+                    </div>
+
+                    <p class="model-disclaimer">
+                        This is an experimental AI detection system.
+                        Results should be treated as an automated
+                        assessment rather than definitive proof
+                        of video authenticity.
+                    </p>
+
+                </div>
+
+
+                <!-- VIDEO DETAILS -->
+
+                <div class="result-details">
+
+                    <div class="detail-row">
+
+                        <span>Video ID</span>
+
+                        <strong id="videoIdValue">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Filename</span>
+
+                        <strong id="resultFilename">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Source</span>
+
+                        <strong id="resultSource">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Status</span>
+
+                        <strong id="statusValueDetails">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXPERIMENTAL WARNING -->
+
+                <div class="result-warning">
+
+                    <strong>&#9888; Experimental Detection Notice</strong>
+
+                    <p id="resultNote">
+
+                        Deepfake detection results may vary depending
+                        on video quality, processing and model
+                        performance.
+
+                    </p>
+
+                </div>
+
+
+                <!-- RESULT ACTIONS -->
+
+                <div class="result-actions">
+
+                    <button type="button"
+                            class="primary-button"
+                            id="analyzeAnother">
+
+                        Analyze Another Video
+
+                    </button>
+
+                    <a href="/history"
+                       class="history-button">
+
+                        View History
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT SECTION
+        ====================================== -->
+
+        <section class="detector-section" id="about">
+
+            <div class="section-heading">
+
+                <p class="tagline">
+                    ABOUT THE PROJECT
+                </p>
+
+                <h2>About VeriSight AI</h2>
+
+                <p>
+                    VeriSight AI is an experimental deepfake video
+                    detection platform designed to analyze digital
+                    video content using deep learning technology.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 VeriSight AI. All Rights Reserved.
+        </p>
+
+        <p class="footer-note">
+            AI-Powered Deepfake Video Detection System
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
+
+
