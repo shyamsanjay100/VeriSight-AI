@@ -110,3 +110,8 @@ Required model files:
 ```bash
 pip install -r requirements.txt
 
+Set your Flask secret key in PowerShell:
+
+```powershell
+$env:FLASK_SECRET_KEY = "your_secure_random_secret"
+
