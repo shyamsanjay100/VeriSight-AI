@@ -1,0 +1,62 @@
+
+VERISIGHT AI
+EFFICIENTNET-B0 FINAL INDEPENDENT TEST REPORT
+==================================================
+
+Evaluation status: COMPLETE INDEPENDENT TEST
+
+Model:
+D:\DeepFakeDetection\models\verisight_efficientnetb0_candidate.keras
+
+Dataset:
+D:\DeepFakeDetection\__pycache__\dataset\hidf_splits\test.csv
+
+Expected test videos: 1306
+Successfully evaluated: 1306
+Failed videos: 0
+
+Actual REAL videos evaluated: 653
+Actual FAKE videos evaluated: 653
+
+Face detected: 1305
+Full-frame fallback: 1
+
+Classification threshold: 0.5
+
+METRICS
+--------------------------------------------------
+Accuracy:  0.8522
+Precision: 0.8560
+Recall:    0.8469
+F1-score:  0.8514
+ROC-AUC:   0.9242
+
+CLASSIFICATION REPORT
+--------------------------------------------------
+              precision    recall  f1-score   support
+
+        REAL       0.85      0.86      0.85       653
+        FAKE       0.86      0.85      0.85       653
+
+    accuracy                           0.85      1306
+   macro avg       0.85      0.85      0.85      1306
+weighted avg       0.85      0.85      0.85      1306
+
+
+CONFUSION MATRIX
+--------------------------------------------------
+Rows = Actual
+Columns = Predicted
+
+[[560  93]
+ [100 553]]
+
+PREDICTIONS CSV:
+D:\DeepFakeDetection\models\efficientnetb0_independent_test_predictions.csv
+
+FAILURES CSV:
+D:\DeepFakeDetection\models\efficientnetb0_independent_test_failures.csv
+
+IMPORTANT:
+No training or threshold tuning was performed on the test set.
+
