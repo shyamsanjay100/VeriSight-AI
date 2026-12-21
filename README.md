@@ -92,3 +92,21 @@ VeriSight AI is an academic project. Predictions should be treated as an analysi
 ## Project Status
 
 EfficientNet-B0 completed independent test evaluation and local Flask application verification.
+## Model Setup
+
+The EfficientNet-B0 model is provided separately through GitHub Releases.
+
+1. Open the [Releases](../../releases) page.
+2. Download `verisight_efficientnetb0_candidate.keras`.
+3. Place the downloaded file inside the `models/` folder.
+
+Required model files:
+
+- `models/verisight_efficientnetb0_candidate.keras`
+- `models/face_detection_yunet_2023mar.onnx`
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+
