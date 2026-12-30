@@ -1115,6 +1115,19 @@ def process_video(
 def home():
 
     return render_template("index.html")
+    
+@app.route("/health", methods=["GET"])
+def health_check():
+    response = jsonify({
+        "status": "ready",
+        "service": "VeriSight AI",
+        "model": MODEL_NAME
+    })
+
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Cache-Control"] = "no-store"
+
+    return response, 200    
 
 
 # ==================================================
