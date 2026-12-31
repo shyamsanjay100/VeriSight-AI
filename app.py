@@ -1117,6 +1117,7 @@ def home():
     return render_template("index.html")
     
 @app.route("/health", methods=["GET"])
+@limiter.exempt
 def health_check():
     response = jsonify({
         "status": "ready",
@@ -1124,11 +1125,12 @@ def health_check():
         "model": MODEL_NAME
     })
 
-    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Origin"] = (
+        "https://verisight-launcher.shyamsanjay100.workers.dev"
+    )
     response.headers["Cache-Control"] = "no-store"
 
-    return response, 200    
-
+    return response, 200
 
 # ==================================================
 # 18. USER VIDEO HISTORY
