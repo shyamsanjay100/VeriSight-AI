@@ -1115,8 +1115,8 @@ def process_video(
 def home():
 
     return render_template("index.html")
-    
-@app.route("/health", methods=["GET"])
+
+@app.route("/health", methods=["GET", "OPTIONS"])
 @limiter.exempt
 def health_check():
     response = jsonify({
@@ -1124,13 +1124,13 @@ def health_check():
         "service": "VeriSight AI",
         "model": MODEL_NAME
     })
-
-    response.headers["Access-Control-Allow-Origin"] = (
-        "https://verisight-launcher.shyamsanjay100.workers.dev"
-    )
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Methods"] = "GET, OPTIONS"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
     response.headers["Cache-Control"] = "no-store"
-
     return response, 200
+
+
 
 # ==================================================
 # 18. USER VIDEO HISTORY
